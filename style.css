@@ -1,0 +1,97 @@
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 30px 15px;
+            color: #111;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin: 0 0 8px 0;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: #333;
+            margin: 0;
+        }
+
+        .card {
+            background-color: #ffffff;
+            max-width: 720px;
+            margin: 0 auto 25px auto;
+            padding: 25px 25px 30px 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .card h2 {
+            text-align: center;
+            font-size: 20px;
+            margin-top: 0;
+            margin-bottom: 22px;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 93%;
+            padding: 10px 12px;
+            font-size: 14px;
+            border: 1px solid #767676;
+            border-radius: 3px;
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        button {
+            background-color: #1a66e5;
+            color: #ffffff;
+            border: none;
+            padding: 10px 16px;
+            font-size: 13px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #1452ba;
+        }
+
+        #hasilNilai {
+            margin-top: 16px;
+            margin-bottom: 0;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .kotak,
+        .barang {
+            background-color: #f1f3f5;
+            padding: 13px 15px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .kotak:last-of-type,
+        .barang:last-of-type {
+            margin-bottom: 15px;
+        }
+
+        #pesanStok {
+            margin-top: 16px;
+            margin-bottom: 0;
+            font-size: 14px;
+        }
