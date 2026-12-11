@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praktikum jQuery Logic</title>
+    <!-- CDN jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 30px 15px;
+            color: #111;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin: 0 0 8px 0;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: #333;
+            margin: 0;
+        }
+
+        .card {
+            background-color: #ffffff;
+            max-width: 720px;
+            margin: 0 auto 25px auto;
+            padding: 25px 25px 30px 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .card h2 {
+            text-align: center;
+            font-size: 20px;
+            margin-top: 0;
+            margin-bottom: 22px;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 93%;
+            padding: 10px 12px;
+            font-size: 14px;
+            border: 1px solid #767676;
+            border-radius: 3px;
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        button {
+            background-color: #1a66e5;
+            color: #ffffff;
+            border: none;
+            padding: 10px 16px;
+            font-size: 13px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #1452ba;
+        }
+
+        #hasilNilai {
+            margin-top: 16px;
+            margin-bottom: 0;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .kotak,
+        .barang {
+            background-color: #f1f3f5;
+            padding: 13px 15px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .kotak:last-of-type,
+        .barang:last-of-type {
+            margin-bottom: 15px;
+        }
+
+        #pesanStok {
+            margin-top: 16px;
+            margin-bottom: 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Praktikum jQuery Logic</h1>
+        <p>Belajar IF ELSE dan EACH menggunakan jQuery</p>
+    </div>
+
+    <!-- SOAL 1 -->
+    <div class="card">
+        <h2>1. Cek Kelulusan Mahasiswa</h2>
+        <input type="number" id="nilai" placeholder="Masukkan nilai (0 - 100)">
+        <button id="cekNilai">Cek Nilai</button>
+        <p id="hasilNilai"></p>
+    </div>
+
+    <!-- SOAL 2 -->
+    <div class="card">
+        <h2>2. Perulangan EACH</h2>
+        <div class="kotak">Pemrograman Web</div>
+        <div class="kotak">Basis Data</div>
+        <div class="kotak">Sistem Informasi</div>
+        <div class="kotak">Analisis Sistem</div>
+        <button id="ubahWarna">Ubah Semua Warna</button>
+    </div>
+
+    <!-- SOAL 3 -->
+    <div class="card">
+        <h2>3. Cek Stok Barang</h2>
+        <div class="barang" data-stok="10">Laptop (Stok: 10)</div>
+        <div class="barang" data-stok="0">Mouse (Stok: 0)</div>
+        <div class="barang" data-stok="3">Keyboard (Stok: 3)</div>
+        <div class="barang" data-stok="7">Monitor (Stok: 7)</div>
+        <button id="cekStok">Cek Status Stok</button>
+        <p id="pesanStok"></p>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+
+            // Soal 1 – IF ELSE: Cek Kelulusan Mahasiswa
+            $("#cekNilai").click(function () {
+                let inputVal = $("#nilai").val().trim();
+                let nilai = Number(inputVal);
+                let $hasil = $("#hasilNilai");
+
+                if (inputVal === "" || isNaN(nilai) || nilai < 0 || nilai > 100) {
+                    $hasil.text("Input tidak valid! Masukkan nilai antara 0 - 100.").css("color", "red");
+                } else if (nilai >= 60) {
+                    $hasil.text("Selamat, Anda LULUS!").css("color", "green");
+                } else {
+                    $hasil.text("Maaf, Anda TIDAK LULUS!").css("color", "red");
+                }
+            });
+
+            // Soal 2 – EACH: Mengubah Warna Semua Kotak
+            $("#ubahWarna").click(function () {
+                $(".kotak").each(function () {
+                    $(this).css("background-color", "#ffff00");
+                });
+            });
+
+            // Soal 3 – EACH dan IF ELSE: Cek Stok Barang
+            $("#cekStok").click(function () {
+                $(".barang").each(function () {
+                    let stok = Number($(this).data("stok"));
+
+                    // Hapus status sebelumnya agar tidak terjadi pengulangan
+                    $(this).find(".status-stok").remove();
+
+                    if (stok === 0) {
+                        $(this)
+                            .css("background-color", "#fad2cf") // Merah muda
+                            .append('<span class="status-stok"> - <strong>Habis</strong></span>');
+                    } else if (stok < 5) {
+                        $(this)
+                            .css("background-color", "#feefa3") // Kuning
+                            .append('<span class="status-stok"> - <strong>Stok Menipis</strong></span>');
+                    } else {
+                        $(this)
+                            .css("background-color", "#c3f3d3") // Hijau
+                            .append('<span class="status-stok"> - <strong>Tersedia</strong></span>');
+                    }
+                });
+
+                $("#pesanStok").text("Pemeriksaan stok selesai!");
+            });
+
+        });
+    </script>
+
+</body>
+</html>
